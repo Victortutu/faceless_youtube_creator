@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faceless YouTube Shorts Creator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Faceless YouTube Shorts Creator</h1>
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="flash-messages">
+            {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+        <form action="{{ url_for('generate') }}" method="post">
+            <label for="script">Narration text (one scene per line):</label>
+            <textarea id="script" name="script" rows="6" placeholder="Example:\nScene 1 text\nScene 2 text" required></textarea>
+
+            <label for="search_terms">Search terms for each scene (optional, one line per scene, comma‑separated):</label>
+            <textarea id="search_terms" name="search_terms" rows="4" placeholder="Example:\nnature, river\ngalaxy"></textarea>
+
+            <label for="music">Background music mood:</label>
+            <select id="music" name="music">
+                {% for tag in music_tags %}
+                <option value="{{ tag }}">{{ tag.capitalize() }}</option>
+                {% endfor %}
+            </select>
+
+            <h2>YouTube Metadata</h2>
+            <label for="title">Video title:</label>
+            <input id="title" name="title" type="text" placeholder="Your video title" required>
+
+            <label for="description">Video description:</label>
+            <textarea id="description" name="description" rows="4" placeholder="Describe your video"></textarea>
+
+            <label for="tags">Tags (comma‑separated):</label>
+            <input id="tags" name="tags" type="text" placeholder="tag1, tag2, tag3">
+
+            <label for="category">Category ID (default 22 – People & Blogs):</label>
+            <input id="category" name="category" type="text" value="22">
+
+            <label for="privacy">Privacy status:</label>
+            <select id="privacy" name="privacy">
+                <option value="public">Public</option>
+                <option value="unlisted" selected>Unlisted</option>
+                <option value="private">Private</option>
+            </select>
+
+            <button type="submit" class="submit-btn">Generate & Upload</button>
+        </form>
+    </div>
+</body>
+</html>

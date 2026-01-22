@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Uploaded</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Video Generated &amp; Uploaded!</h1>
+        <p>Your video has been successfully created and uploaded to YouTube.</p>
+        {% if youtube_url %}
+        <p>
+            <strong>YouTube Link:</strong>
+            <a href="{{ youtube_url }}" target="_blank">{{ youtube_url }}</a>
+        </p>
+        {% endif %}
+        <p>
+            <strong>Generated File:</strong>
+            {{ video_file }}
+        </p>
+        <p>
+            <strong>Video ID:</strong> {{ video_id }}
+        </p>
+        <a href="{{ url_for('index') }}" class="submit-btn">Create Another Video</a>
+    </div>
+</body>
+</html>
